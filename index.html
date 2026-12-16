@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صافي ليلة — اعرف ربحك الحقيقي لكل وحدة إيجار يومي | قائمة الانتظار</title>
+<meta name="description" content="نظام جداول Google Sheets قيد التطوير لمشغّلي الإيجار اليومي في السعودية: ربح كل وحدة وكل ليلة بعد العمولات، وكشف المالك الشهري. انضم لقائمة الانتظار وشاركنا رأيك.">
+<style>
+:root{--navy:#1f3a5f;--teal:#1b7f79;--soft:#eaf2f8;--warn:#fff4e0;--ink:#1c2733;--mut:#5b6875}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.8;background:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.top{background:var(--warn);color:#7a3e00;font-size:14px;text-align:center;padding:8px 12px;border-bottom:1px solid #f0d9b0}
+header.hero{background:linear-gradient(135deg,var(--navy),#27567f);color:#fff;padding:56px 0 48px}
+header.hero h1{font-size:34px;line-height:1.5;margin:0 0 12px}
+header.hero p{font-size:19px;margin:0 0 22px;color:#dbe8f4;max-width:720px}
+.btn{display:inline-block;background:#f2b134;color:#2b1d00;font-weight:700;border:0;border-radius:10px;padding:13px 26px;font-size:17px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ffc247}
+section{padding:42px 0}
+section.alt{background:#f6f8fa}
+h2{color:var(--navy);font-size:26px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #d9e1e8;border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;color:var(--teal);font-size:18px}
+ul.ticks{padding:0;list-style:none;margin:0}ul.ticks li{padding:6px 28px 6px 0;position:relative}ul.ticks li:before{content:"✓";position:absolute;right:0;color:var(--teal);font-weight:700}
+figure{margin:0}figure img{width:100%;border:1px solid #d3dce5;border-radius:10px;display:block}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.price{background:var(--soft);border-radius:14px;padding:22px}
+.price .big{font-size:30px;color:var(--navy);font-weight:700}
+.note{font-size:14px;color:var(--mut)}
+form{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:22px}
+label.q{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],input[type=email],select,textarea{width:100%;padding:11px;border:1px solid #b9c4cf;border-radius:8px;font-size:16px;font-family:inherit}
+.opts label{display:block;font-weight:400;margin:4px 0}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+#msg{margin-top:14px;padding:12px;border-radius:8px;display:none}
+#msg.ok{display:block;background:#e6f6ee;color:#0b5b34}#msg.err{display:block;background:#fdeaea;color:#8a1c1c}#msg.info{display:block;background:#fff4e0;color:#7a3e00}
+footer{background:var(--navy);color:#cfe0f0;padding:26px 0;font-size:14px}
+footer a{color:#fff}
+@media(max-width:600px){header.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="top">🚧 مشروع قيد الاختبار: المنتج لم يُبنَ بعد، ولا يوجد دفع الآن. نختبر هل المشكلة حقيقية قبل أن نبنيه.</div>
+
+<header class="hero"><div class="wrap">
+  <h1>كم تربح فعلًا من كل وحدة إيجار يومي؟<br>اعرف صافيك بعد العمولات — لكل وحدة ولكل ليلة</h1>
+  <p>«صافي ليلة»: نظام جداول Google Sheets لمن يشغّل وحدات على جاذر إن وAirbnb وBooking.com، يحسب الصافي ويجهّز كشف المالك الشهري.</p>
+  <a class="btn form-link" href="https://docs.google.com/forms/d/e/1FAIpQLScSSU2dV6WUaSLYMMeGEJYUN4G78RUc-OKTZfrUmhV1lOV6cQ/viewform">انضم لقائمة الانتظار وشاركنا رأيك (دقيقتان)</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>المشكلة التي نحاول فهمها</h2>
+  <div class="grid">
+    <div class="card"><h3>الإيراد ≠ الربح</h3><p>الحجز يظهر بمبلغ، لكن بعد عمولة كل منصة والتنظيف والمصروفات يختلف الصافي. وكثيرون يجمعون هذه الأرقام يدويًا في ملفات متفرقة.</p></div>
+    <div class="card"><h3>أي وحدة وأي قناة تربح أكثر؟</h3><p>عند تعدد الوحدات والقنوات يصعب معرفة صافي الليلة الواحدة لكل وحدة ولكل قناة.</p></div>
+    <div class="card"><h3>كشف المالك آخر الشهر</h3><p>مديرو الوحدات يعدّون كشف حساب لكل مالك: إيرادات، عمولات، مصروفات، أتعاب، وصافي مستحق.</p></div>
+  </div>
+  <p class="note">هذه فرضيات نختبرها الآن، وليست نتائج مثبتة. لهذا نحتاج رأيك.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>الحل المقترح</h2>
+  <p>ملف Google Sheets جاهز تفتحه وتستخدمه: تدخل الحجز مرة واحدة (الوحدة، القناة، التاريخ، الليالي، المبلغ) والباقي يُحسب تلقائيًا.</p>
+  <ul class="ticks">
+    <li>صافي كل حجز بعد عمولة القناة وتكلفة التنظيف.</li>
+    <li>ربحية كل وحدة، وصافي كل ليلة مُباعة وكل ليلة متاحة.</li>
+    <li>مقارنة القنوات: أي قناة تعطيك أعلى صافي للّيلة.</li>
+    <li>كشف حساب شهري للمالك قابل للطباعة أو الحفظ PDF.</li>
+  </ul>
+  <p class="note">لا يرتبط الملف بحساباتك في المنصات؛ الإدخال يدوي أو بلصق بياناتك. وليس نظام CRM ولا يخزّن بيانات النزلاء.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>ماذا بداخله؟ (لقطات توضيحية)</h2>
+  <div class="grid">
+    <figure><img src="assets/01-dashboard.png" alt="لوحة الأداء الشهرية — لقطة توضيحية ببيانات وهمية"><figcaption>لوحة شهرية — لقطة توضيحية (Illustrative mockup) ببيانات وهمية.</figcaption></figure>
+    <figure><img src="assets/02-unit-profit.png" alt="ربحية كل وحدة — لقطة توضيحية"><figcaption>ربحية كل وحدة — بيانات وهمية.</figcaption></figure>
+    <figure><img src="assets/03-channel-compare.png" alt="مقارنة القنوات — لقطة توضيحية"><figcaption>مقارنة القنوات — بيانات وهمية، ونسب العمولة أمثلة قابلة للتعديل.</figcaption></figure>
+    <figure><img src="assets/04-owner-statement.png" alt="كشف المالك — لقطة توضيحية"><figcaption>كشف المالك الشهري — بيانات وهمية.</figcaption></figure>
+  </div>
+  <p class="note">اللقطات مأخوذة من نسخة تجريبية مصغّرة بأسماء وأرقام وهمية. لا توجد هنا آراء عملاء ولا أرقام مبيعات.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>السعر المتوقع</h2>
+  <div class="price">
+    <div class="big">حوالي 149 ريال — دفعة واحدة</div>
+    <p>نفكر في ثلاث باقات: أساسية (حوالي 99) وقياسية (حوالي 149) وللمشغّلين وشركات إدارة الوحدات (حوالي 199). هذه أرقام مبدئية للاختبار فقط، وقد تتغير حسب ما نتعلمه منكم، والضريبة وطريقة الدفع تُحدَّد لاحقًا.</p>
+    <p><b>لا يوجد أي دفع الآن، ولن نطلب بطاقة أو بيانات بنكية في هذه الصفحة.</b></p>
+  </div>
+</div></section>
+
+<section id="waitlist"><div class="wrap">
+  <h2>قائمة الانتظار + استبيان قصير</h2>
+  <p>إجاباتك الصريحة، بما فيها «لا أحتاجه»، تفيدنا أكثر من المجاملة. نفضّل التواصل مع من يشغّل وحدتين فأكثر، لكن الجميع مرحّب بالإجابة.</p>
+  <p style="margin:18px 0"><a class="btn form-link" id="formCta" href="https://docs.google.com/forms/d/e/1FAIpQLScSSU2dV6WUaSLYMMeGEJYUN4G78RUc-OKTZfrUmhV1lOV6cQ/viewform">افتح الاستبيان وانضم لقائمة الانتظار (دقيقتان)</a></p>
+  <p class="note">يفتح الاستبيان في نموذج Google Forms. لا يوجد دفع الآن.</p>
+  <p class="note">الخصوصية: نجمع فقط ما تكتبه أعلاه. نستخدمه لتحليل نتائج الاختبار وللتواصل معك. لا نبيع بياناتك ولا نشاركها. للحذف: راسلنا على <span id="contactEmail">safilayla.sa@gmail.com</span>.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>أسئلة صريحة</h2>
+  <p><b>هل المنتج جاهز؟</b> لا. نبني بعد أن نتأكد من الطلب الفعلي.</p>
+  <p><b>هل يتصل بحساباتي في جاذر إن أو Airbnb؟</b> لا في النسخة الأولى؛ الإدخال يدوي.</p>
+  <p><b>هل هو نظام CRM؟</b> لا، هو أداة ربحية وكشوف ملاك فقط.</p>
+  <p><b>هل هو مرتبط بجاذر إن أو Airbnb أو Booking.com؟</b> لا، هو منتج مستقل وهذه أسماء تجارية لأصحابها.</p>
+</div></section>
+
+<footer><div class="wrap">© 2026 — مشروع تجريبي «صافي ليلة». الأسماء التجارية المذكورة ملك لأصحابها. اللقطات توضيحية ببيانات وهمية.</div></footer>
+
+<script>
+// ===== ربط نموذج Google Forms (الحساب: safilayla.sa@gmail.com) — راجع forms/FORM_LINKS.md =====
+const CONFIG = {
+  externalFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScSSU2dV6WUaSLYMMeGEJYUN4G78RUc-OKTZfrUmhV1lOV6cQ/viewform",
+  srcEntry: "entry.1287597534"   // حقل «المصدر» في النموذج
+};
+// المصدر من رابط الصفحة ?src=<القناة>. إن لم يوجد src لا يُضاف أي تعبئة مسبقة.
+function buildFormUrl(){
+  const src = (new URLSearchParams(location.search).get('src') || '').trim();
+  if(!src) return CONFIG.externalFormUrl;
+  return CONFIG.externalFormUrl + '?usp=pp_url&' + CONFIG.srcEntry + '=' + encodeURIComponent(src);
+}
+const formUrl = buildFormUrl();
+document.querySelectorAll('a.form-link').forEach(a => a.href = formUrl);
+</script>
+</body>
+</html>
