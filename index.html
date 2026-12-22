@@ -2,127 +2,168 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>صافي ليلة — اعرف ربحك الحقيقي لكل وحدة إيجار يومي | قائمة الانتظار</title>
-<meta name="description" content="نظام جداول Google Sheets قيد التطوير لمشغّلي الإيجار اليومي في السعودية: ربح كل وحدة وكل ليلة بعد العمولات، وكشف المالك الشهري. انضم لقائمة الانتظار وشاركنا رأيك.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صافي ليلة | نظام أرباح الإيجار اليومي وكشوف الملاك – سعر الإطلاق 49 ريال</title>
+<meta name="description" content="قالب Google Sheets وExcel لمشغّلي الإيجار اليومي في السعودية: صافي الربح لكل وحدة وكل منصة، وكشف مالك شهري جاهز. سعر الإطلاق 49 ريال.">
+<meta property="og:title" content="صافي ليلة – اعرف صافي ربحك من كل ليلة">
+<meta property="og:description" content="لوحة ربحية، أداء الوحدات، كشف المالك الشهري. Google Sheets وExcel. سعر الإطلاق 49 ريال.">
+<meta property="og:image" content="assets/og-1200x630.png">
+<link rel="icon" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1f3a5f;--teal:#1b7f79;--soft:#eaf2f8;--warn:#fff4e0;--ink:#1c2733;--mut:#5b6875}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.8;background:#fff}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-.top{background:var(--warn);color:#7a3e00;font-size:14px;text-align:center;padding:8px 12px;border-bottom:1px solid #f0d9b0}
-header.hero{background:linear-gradient(135deg,var(--navy),#27567f);color:#fff;padding:56px 0 48px}
-header.hero h1{font-size:34px;line-height:1.5;margin:0 0 12px}
-header.hero p{font-size:19px;margin:0 0 22px;color:#dbe8f4;max-width:720px}
-.btn{display:inline-block;background:#f2b134;color:#2b1d00;font-weight:700;border:0;border-radius:10px;padding:13px 26px;font-size:17px;text-decoration:none;cursor:pointer;font-family:inherit}
-.btn:hover{background:#ffc247}
-section{padding:42px 0}
-section.alt{background:#f6f8fa}
-h2{color:var(--navy);font-size:26px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:#fff;border:1px solid #d9e1e8;border-radius:12px;padding:18px}
-.card h3{margin:0 0 6px;color:var(--teal);font-size:18px}
-ul.ticks{padding:0;list-style:none;margin:0}ul.ticks li{padding:6px 28px 6px 0;position:relative}ul.ticks li:before{content:"✓";position:absolute;right:0;color:var(--teal);font-weight:700}
-figure{margin:0}figure img{width:100%;border:1px solid #d3dce5;border-radius:10px;display:block}
-figcaption{font-size:13px;color:var(--mut);margin-top:6px}
-.price{background:var(--soft);border-radius:14px;padding:22px}
-.price .big{font-size:30px;color:var(--navy);font-weight:700}
-.note{font-size:14px;color:var(--mut)}
-form{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:22px}
-label.q{display:block;font-weight:700;margin:16px 0 6px}
-input[type=text],input[type=email],select,textarea{width:100%;padding:11px;border:1px solid #b9c4cf;border-radius:8px;font-size:16px;font-family:inherit}
-.opts label{display:block;font-weight:400;margin:4px 0}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-#msg{margin-top:14px;padding:12px;border-radius:8px;display:none}
-#msg.ok{display:block;background:#e6f6ee;color:#0b5b34}#msg.err{display:block;background:#fdeaea;color:#8a1c1c}#msg.info{display:block;background:#fff4e0;color:#7a3e00}
-footer{background:var(--navy);color:#cfe0f0;padding:26px 0;font-size:14px}
-footer a{color:#fff}
-@media(max-width:600px){header.hero h1{font-size:26px}}
+:root{--night:#142D32;--teal:#137D78;--teal2:#2FB3A8;--mint:#DDF1EA;--sky:#EAF5FC;--sand:#E8B86A;--paper:#F2F6F5}
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,'Noto Kufi Arabic',Tahoma,sans-serif;color:var(--night);background:#fff;line-height:1.8}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{background:var(--night);color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.brand img{width:40px;height:40px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:40px 0 60px}
+.hero h1{font-size:42px;line-height:1.35;font-weight:800}
+.hero p{color:var(--mint);font-size:19px;margin:14px 0 22px}
+.price{display:inline-flex;align-items:baseline;gap:8px;background:var(--sand);color:var(--night);padding:6px 18px;border-radius:12px;font-weight:800}
+.price b{font-size:34px}
+.btn{display:inline-block;background:var(--teal2);color:var(--night);font-weight:800;font-size:19px;padding:14px 30px;border-radius:14px;text-decoration:none;margin-top:18px}
+.btn:hover{filter:brightness(1.07)}
+.note{font-size:13px;color:#a9cfc8;margin-top:10px}
+.shot{width:100%;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);background:#fff}
+section{padding:56px 0}
+section.alt{background:var(--paper)}
+h2{font-size:30px;font-weight:800;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid #d9e7e3;border-radius:16px;padding:20px}
+.card h3{font-size:19px;margin-bottom:6px;color:var(--teal)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.gal figure{background:#fff;border-radius:14px;padding:10px;border:1px solid #d9e7e3}
+.gal figcaption{font-weight:600;padding:8px 4px 0}
+.gal img{width:100%;border-radius:8px}
+ul.check{list-style:none;padding:0}
+ul.check li{padding-right:30px;position:relative;margin:8px 0}
+ul.check li:before{content:"✓";position:absolute;right:0;color:var(--teal);font-weight:800}
+.buybox{background:var(--night);color:#fff;border-radius:20px;padding:34px;display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center}
+.buybox ul.check li:before{color:var(--teal2)}
+details{background:#fff;border:1px solid #d9e7e3;border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{background:var(--night);color:#a9cfc8;padding:26px 0;font-size:14px}
+.pol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.pol{grid-template-columns:1fr}}
+@media(max-width:820px){.hero,.buybox,.gal{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.hero h1{font-size:32px}}
 </style>
 </head>
 <body>
-<div class="top">🚧 مشروع قيد الاختبار: المنتج لم يُبنَ بعد، ولا يوجد دفع الآن. نختبر هل المشكلة حقيقية قبل أن نبنيه.</div>
-
-<header class="hero"><div class="wrap">
-  <h1>كم تربح فعلًا من كل وحدة إيجار يومي؟<br>اعرف صافيك بعد العمولات — لكل وحدة ولكل ليلة</h1>
-  <p>«صافي ليلة»: نظام جداول Google Sheets لمن يشغّل وحدات على جاذر إن وAirbnb وBooking.com، يحسب الصافي ويجهّز كشف المالك الشهري.</p>
-  <a class="btn form-link" href="https://docs.google.com/forms/d/e/1FAIpQLScSSU2dV6WUaSLYMMeGEJYUN4G78RUc-OKTZfrUmhV1lOV6cQ/viewform">انضم لقائمة الانتظار وشاركنا رأيك (دقيقتان)</a>
-</div></header>
-
-<section><div class="wrap">
-  <h2>المشكلة التي نحاول فهمها</h2>
-  <div class="grid">
-    <div class="card"><h3>الإيراد ≠ الربح</h3><p>الحجز يظهر بمبلغ، لكن بعد عمولة كل منصة والتنظيف والمصروفات يختلف الصافي. وكثيرون يجمعون هذه الأرقام يدويًا في ملفات متفرقة.</p></div>
-    <div class="card"><h3>أي وحدة وأي قناة تربح أكثر؟</h3><p>عند تعدد الوحدات والقنوات يصعب معرفة صافي الليلة الواحدة لكل وحدة ولكل قناة.</p></div>
-    <div class="card"><h3>كشف المالك آخر الشهر</h3><p>مديرو الوحدات يعدّون كشف حساب لكل مالك: إيرادات، عمولات، مصروفات، أتعاب، وصافي مستحق.</p></div>
+<header>
+ <div class="wrap">
+  <nav><a class="brand" href="#"><img src="assets/logo-mark.svg" alt="">صافي ليلة</a><a class="btn js-buy" style="margin:0;padding:8px 18px;font-size:16px" href="#buy">49 ريال</a></nav>
+  <div class="hero">
+   <div>
+    <h1>اعرف صافي ربحك من كل ليلة… ومن كل وحدة، ومن كل منصة</h1>
+    <p>نظام Google Sheets وExcel لمشغّلي الإيجار اليومي في السعودية: سجّل حجوزات جاذر إن وAirbnb وBooking والحجز المباشر، ويطلع لك صافي الربح وكشف المالك الشهري تلقائيًا.</p>
+    <span class="price"><span>سعر الإطلاق</span><b>49</b><span>ريال</span></span><br>
+    <a class="btn js-buy" href="#buy">احصل على صافي ليلة</a>
+    <div class="note">دفعة واحدة • بدون اشتراك • عربي وإنجليزي</div>
+   </div>
+   <img class="shot" src="assets/ar-01-dashboard.png" alt="لقطة حقيقية من لوحة التحكم في النسخة التجريبية">
   </div>
-  <p class="note">هذه فرضيات نختبرها الآن، وليست نتائج مثبتة. لهذا نحتاج رأيك.</p>
-</div></section>
+ </div>
+</header>
 
-<section class="alt"><div class="wrap">
-  <h2>الحل المقترح</h2>
-  <p>ملف Google Sheets جاهز تفتحه وتستخدمه: تدخل الحجز مرة واحدة (الوحدة، القناة، التاريخ، الليالي، المبلغ) والباقي يُحسب تلقائيًا.</p>
-  <ul class="ticks">
-    <li>صافي كل حجز بعد عمولة القناة وتكلفة التنظيف.</li>
-    <li>ربحية كل وحدة، وصافي كل ليلة مُباعة وكل ليلة متاحة.</li>
-    <li>مقارنة القنوات: أي قناة تعطيك أعلى صافي للّيلة.</li>
-    <li>كشف حساب شهري للمالك قابل للطباعة أو الحفظ PDF.</li>
-  </ul>
-  <p class="note">لا يرتبط الملف بحساباتك في المنصات؛ الإدخال يدوي أو بلصق بياناتك. وليس نظام CRM ولا يخزّن بيانات النزلاء.</p>
-</div></section>
-
-<section><div class="wrap">
-  <h2>ماذا بداخله؟ (لقطات توضيحية)</h2>
-  <div class="grid">
-    <figure><img src="assets/01-dashboard.png" alt="لوحة الأداء الشهرية — لقطة توضيحية ببيانات وهمية"><figcaption>لوحة شهرية — لقطة توضيحية (Illustrative mockup) ببيانات وهمية.</figcaption></figure>
-    <figure><img src="assets/02-unit-profit.png" alt="ربحية كل وحدة — لقطة توضيحية"><figcaption>ربحية كل وحدة — بيانات وهمية.</figcaption></figure>
-    <figure><img src="assets/03-channel-compare.png" alt="مقارنة القنوات — لقطة توضيحية"><figcaption>مقارنة القنوات — بيانات وهمية، ونسب العمولة أمثلة قابلة للتعديل.</figcaption></figure>
-    <figure><img src="assets/04-owner-statement.png" alt="كشف المالك — لقطة توضيحية"><figcaption>كشف المالك الشهري — بيانات وهمية.</figcaption></figure>
+<section>
+ <div class="wrap">
+  <h2>لمن هذا النظام؟</h2>
+  <div class="grid3">
+   <div class="card"><h3>تدير أكثر من وحدة</h3>شقق أو استراحات أو شاليهات على أكثر من منصة، وتبغى تعرف أي وحدة تربح فعلًا بعد العمولات والمصروفات.</div>
+   <div class="card"><h3>تدير وحدات لملاك</h3>تحتاج كشف شهري واضح لكل مالك: الإيراد، عمولة المنصة، المصروفات، عمولة الإدارة، المحوّل والمتبقي.</div>
+   <div class="card"><h3>تعبت من الحسبة اليدوية</h3>بدل جدول عشوائي: إدخال في خلايا زرقاء، وكل الحسابات في خلايا رمادية محمية من الأخطاء الشائعة.</div>
   </div>
-  <p class="note">اللقطات مأخوذة من نسخة تجريبية مصغّرة بأسماء وأرقام وهمية. لا توجد هنا آراء عملاء ولا أرقام مبيعات.</p>
-</div></section>
+ </div>
+</section>
 
-<section class="alt"><div class="wrap">
-  <h2>السعر المتوقع</h2>
-  <div class="price">
-    <div class="big">حوالي 149 ريال — دفعة واحدة</div>
-    <p>نفكر في ثلاث باقات: أساسية (حوالي 99) وقياسية (حوالي 149) وللمشغّلين وشركات إدارة الوحدات (حوالي 199). هذه أرقام مبدئية للاختبار فقط، وقد تتغير حسب ما نتعلمه منكم، والضريبة وطريقة الدفع تُحدَّد لاحقًا.</p>
-    <p><b>لا يوجد أي دفع الآن، ولن نطلب بطاقة أو بيانات بنكية في هذه الصفحة.</b></p>
+<section class="alt">
+ <div class="wrap">
+  <h2>وش يحسب لك؟</h2>
+  <div class="grid3">
+   <div class="card"><h3>لوحة التحكم</h3>الإيرادات، المصروفات، عمولات المنصات، ربح التشغيل، مستحق الملاك، عمولة الإدارة، الإشغال وهامش الربح، مع فلتر بالسنة والشهر والوحدة والمالك.</div>
+   <div class="card"><h3>استحقاق حسب الليالي</h3>الحجز اللي يمتد بين شهرين يتوزع على الليالي في كل شهر. الملغى يحتسب المبلغ المحتفظ به فقط.</div>
+   <div class="card"><h3>أداء الوحدات</h3>لكل وحدة: الليالي المتاحة والمشغولة، الإشغال، الإيراد والربح لكل ليلة، وهامش الربح.</div>
+   <div class="card"><h3>كشف المالك الشهري</h3>اختر المالك والشهر ويطلع الكشف جاهز للطباعة أو PDF، مع تفصيل لكل وحدة.</div>
+   <div class="card"><h3>مقارنة المنصات</h3>عدد الحجوزات والإيراد والعمولة والصافي لكل منصة، بنسب العمولة الفعلية اللي تدخلها أنت.</div>
+   <div class="card"><h3>مركز التدقيق</h3>ينبهك على الحجوزات المتداخلة، والحجز في فترة صيانة، والبيانات الناقصة قبل ما تعتمد التقارير.</div>
   </div>
-</div></section>
+ </div>
+</section>
 
-<section id="waitlist"><div class="wrap">
-  <h2>قائمة الانتظار + استبيان قصير</h2>
-  <p>إجاباتك الصريحة، بما فيها «لا أحتاجه»، تفيدنا أكثر من المجاملة. نفضّل التواصل مع من يشغّل وحدتين فأكثر، لكن الجميع مرحّب بالإجابة.</p>
-  <p style="margin:18px 0"><a class="btn form-link" id="formCta" href="https://docs.google.com/forms/d/e/1FAIpQLScSSU2dV6WUaSLYMMeGEJYUN4G78RUc-OKTZfrUmhV1lOV6cQ/viewform">افتح الاستبيان وانضم لقائمة الانتظار (دقيقتان)</a></p>
-  <p class="note">يفتح الاستبيان في نموذج Google Forms. لا يوجد دفع الآن.</p>
-  <p class="note">الخصوصية: نجمع فقط ما تكتبه أعلاه. نستخدمه لتحليل نتائج الاختبار وللتواصل معك. لا نبيع بياناتك ولا نشاركها. للحذف: راسلنا على <span id="contactEmail">safilayla.sa@gmail.com</span>.</p>
-</div></section>
+<section>
+ <div class="wrap">
+  <h2>لقطات حقيقية من النظام</h2>
+  <p style="margin-bottom:18px;color:#4b6466">كل اللقطات من النسخة التجريبية المرفقة ببيانات وهمية للتوضيح، وليست بيانات عملاء.</p>
+  <div class="gal">
+   <figure><img src="assets/ar-03-owner-statement.png" alt="كشف المالك الشهري"><figcaption>كشف المالك الشهري</figcaption></figure>
+   <figure><img src="assets/ar-04-annual-report.png" alt="التقرير السنوي"><figcaption>التقرير السنوي والرسوم</figcaption></figure>
+   <figure><img src="assets/ar-02-unit-performance.png" alt="أداء الوحدات"><figcaption>ربحية الوحدات والإشغال</figcaption></figure>
+   <figure><img src="assets/ar-05-checks.png" alt="مركز التدقيق"><figcaption>مركز التدقيق</figcaption></figure>
+  </div>
+ </div>
+</section>
 
-<section class="alt"><div class="wrap">
-  <h2>أسئلة صريحة</h2>
-  <p><b>هل المنتج جاهز؟</b> لا. نبني بعد أن نتأكد من الطلب الفعلي.</p>
-  <p><b>هل يتصل بحساباتي في جاذر إن أو Airbnb؟</b> لا في النسخة الأولى؛ الإدخال يدوي.</p>
-  <p><b>هل هو نظام CRM؟</b> لا، هو أداة ربحية وكشوف ملاك فقط.</p>
-  <p><b>هل هو مرتبط بجاذر إن أو Airbnb أو Booking.com؟</b> لا، هو منتج مستقل وهذه أسماء تجارية لأصحابها.</p>
-</div></section>
+<section class="alt" id="buy">
+ <div class="wrap">
+  <div class="buybox">
+   <div>
+    <h2 style="color:#fff">وش يوصلك بعد الشراء</h2>
+    <ul class="check">
+     <li>نسخة فارغة جاهزة لبياناتك (عربي) + نسخة تجريبية مليانة أمثلة</li>
+     <li>نفس النسختين بالإنجليزي</li>
+     <li>روابط نسخ مباشرة إلى Google Sheets في حسابك</li>
+     <li>ملفات Excel (.xlsx) تشتغل بدون إنترنت</li>
+     <li>دليل البدء السريع PDF (5 خطوات)</li>
+    </ul>
+   </div>
+   <div style="text-align:center">
+    <div style="font-size:18px;color:var(--mint)">سعر الإطلاق</div>
+    <div style="font-size:64px;font-weight:800;line-height:1.2">49 <span style="font-size:26px">ريال</span></div>
+    <div style="color:#a9cfc8">دفعة واحدة • بدون اشتراك</div>
+    <a class="btn js-buy" id="buyBtn" href="#">احصل على صافي ليلة</a>
+    <div class="note" id="buyNote"></div>
+   </div>
+  </div>
+ </div>
+</section>
 
-<footer><div class="wrap">© 2026 — مشروع تجريبي «صافي ليلة». الأسماء التجارية المذكورة ملك لأصحابها. اللقطات توضيحية ببيانات وهمية.</div></footer>
+<section>
+ <div class="wrap">
+  <h2>أسئلة شائعة</h2>
+  <details><summary>هل يحتاج اشتراك أو برنامج مدفوع؟</summary>لا. يشتغل على Google Sheets المجاني أو Excel. تدفع مرة وحدة.</details>
+  <details><summary>كم وحدة يتحمل؟</summary>الإصدار 1.0 يتحمل 20 وحدة، 20 مالكًا، 300 حجز، 300 مصروف، 100 فترة عدم توفر، 120 تحويلًا، و12 منصة.</details>
+  <details><summary>هل يرتبط تلقائيًا بجاذر إن أو Airbnb؟</summary>لا. تدخل الحجوزات بنفسك (أو تنسخها من تقارير المنصة). النظام لا يتصل بأي منصة ولا يرسل بياناتك لأي جهة.</details>
+  <details><summary>هل هو تقرير ضريبي أو كشف بنكي؟</summary>لا. هو تقرير تشغيلي على أساس الاستحقاق حسب الليالي، يساعدك تعرف الربحية وتجهز كشوف الملاك. للضريبة والمحاسبة الرسمية ارجع لمحاسبك.</details>
+  <details><summary>العمولات في النظام صحيحة؟</summary>النسخة الفارغة تبدأ بنسب صفر، وتدخل أنت نسب عقدك الفعلية لكل منصة. وتقدر تكتب العمولة الفعلية لكل حجز.</details>
+ </div>
+</section>
+
+<section class="alt" id="policies">
+ <div class="wrap">
+  <h2>السياسات والضمان</h2>
+  <div class="pol">
+   <div class="card"><h3>1. الترخيص والاستخدام</h3><p>الشراء يمنحك رخصة استخدام لمشغّل واحد أو مكتب إدارة وحدات واحد (لإدارة حتى 20 وحدة في النسخة الواحدة) على Google Sheets وExcel.</p><p>يُمنع إعادة بيع القالب أو توزيعه أو مشاركته مجانًا أو بمقابل مع أطراف أخرى.</p></div>
+   <div class="card"><h3>2. سياسة الاسترجاع وضمان التشغيل</h3><p>لأن «صافي ليلة» منتج رقمي يُسلَّم فورًا، لا يتوفر استرجاع بعد استلام روابط التحميل أو النسخ.</p><p>يشمل الشراء ضمان تشغيل وإصلاح فني مجاني لمدة 14 يومًا: إذا واجهت أي خلل في المعادلات أو فتح الملف، نصلحه لك أو نستبدل النسخة مجانًا — وإذا تعذّر تشغيلها نهائيًا رغم الدعم، نعيد لك المبلغ كاملًا.</p></div>
+   <div class="card"><h3>3. التحديثات والدعم وإخلاء المسؤولية</h3><p>جميع تحديثات وتحسينات الإصدار v1.x مجانية، مع دعم فني للتركيب والتشغيل عبر safilayla.sa@gmail.com خلال 24–48 ساعة عمل.</p><p>النظام أداة تشغيلية ومالية لإدارة الحجوزات وكشوف الملاك، وليس بديلًا عن المحاسب القانوني أو الإقرارات الضريبية والزكوية الرسمية.</p></div>
+   <div class="card"><h3>4. خصوصية بياناتك</h3><p>بيانات وحداتك وحجوزاتك وملاكك تبقى بالكامل داخل حسابك الشخصي على Google Drive أو جهازك، ولا يطّلع فريق «صافي ليلة» عليها إطلاقًا.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">© 2026 صافي ليلة • safilayla.sa@gmail.com • الأسعار بالريال السعودي • <a href="#policies">السياسات والضمان</a></div></footer>
 
 <script>
-// ===== ربط نموذج Google Forms (الحساب: safilayla.sa@gmail.com) — راجع forms/FORM_LINKS.md =====
-const CONFIG = {
-  externalFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScSSU2dV6WUaSLYMMeGEJYUN4G78RUc-OKTZfrUmhV1lOV6cQ/viewform",
-  srcEntry: "entry.1287597534"   // حقل «المصدر» في النموذج
-};
-// المصدر من رابط الصفحة ?src=<القناة>. إن لم يوجد src لا يُضاف أي تعبئة مسبقة.
-function buildFormUrl(){
-  const src = (new URLSearchParams(location.search).get('src') || '').trim();
-  if(!src) return CONFIG.externalFormUrl;
-  return CONFIG.externalFormUrl + '?usp=pp_url&' + CONFIG.srcEntry + '=' + encodeURIComponent(src);
-}
-const formUrl = buildFormUrl();
-document.querySelectorAll('a.form-link').forEach(a => a.href = formUrl);
+// ضع رابط الدفع هنا بعد إنشاء المنتج في منصة البيع (مثل Gumroad). يبقى فارغًا حتى تعتمد.
+const BUY_URL = "";
+const WAITLIST = "https://docs.google.com/forms/d/e/1FAIpQLScSSU2dV6WUaSLYMMeGEJYUN4G78RUc-OKTZfrUmhV1lOV6cQ/viewform?usp=pp_url&entry.1287597534=salespage";
+document.querySelectorAll('.js-buy').forEach(a=>{ if(a.getAttribute('href')==='#buy') return;
+  if(BUY_URL){a.href=BUY_URL;} else {a.href=WAITLIST;a.target='_blank';a.textContent='أبلغني عند فتح الشراء';
+  document.getElementById('buyNote').textContent='الشراء يفتح قريبًا. سجّل اهتمامك ونرسل لك الرابط أول ما يفتح، بدون أي دفع الآن.';}
+});
 </script>
 </body>
 </html>
